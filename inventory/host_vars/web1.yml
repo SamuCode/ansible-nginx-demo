@@ -1,0 +1,3 @@
+# Variables propres à web1 (elles priment sur group_vars)
+page_color: "#2563eb"
+server_role_label: "Serveur bleu"

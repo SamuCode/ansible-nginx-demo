@@ -1,0 +1,35 @@
+# Les tâches du rôle, exécutées dans l'ordre sur chaque serveur
+- name: Installer Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Créer le dossier du site
+  ansible.builtin.file:
+    path: "{{ nginx_root }}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: "0755"
+
+- name: Déposer la page d'accueil personnalisée
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: "{{ nginx_root }}/index.html"
+    owner: www-data
+    group: www-data
+    mode: "0644"
+
+- name: Configurer le site Nginx
+  ansible.builtin.template:
+    src: site.conf.j2
+    dest: /etc/nginx/sites-available/default
+    mode: "0644"
+  notify: Recharger Nginx
+
+- name: S'assurer que Nginx est démarré
+  ansible.builtin.service:
+    name: nginx
+    state: started

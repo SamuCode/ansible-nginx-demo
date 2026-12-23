@@ -1,0 +1,19 @@
+# Playbook principal : applique le rôle nginx à tous les serveurs web
+- name: Déployer Nginx avec une page personnalisée
+  hosts: webservers
+  become: true
+
+  roles:
+    - nginx
+
+  post_tasks:
+    - name: Vérifier que la page répond depuis le serveur
+      ansible.builtin.uri:
+        url: "http://localhost:{{ nginx_port }}"
+        return_content: true
+      register: page
+      failed_when: owner_name not in page.content
+
+    - name: Afficher le résultat
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} sert bien la page de {{ owner_name }}"

@@ -1,0 +1,5 @@
+# Un handler ne s'exécute que si une tâche l'a "notifié" (= a changé quelque chose)
+- name: Recharger Nginx
+  ansible.builtin.service:
+    name: nginx
+    state: reloaded

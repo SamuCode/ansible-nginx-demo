@@ -1,0 +1,3 @@
+# Variables communes à tout le groupe "webservers"
+owner_name: "Sam"
+site_title: "Mon premier déploiement Ansible"

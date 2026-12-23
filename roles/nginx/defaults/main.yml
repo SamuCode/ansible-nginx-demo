@@ -1,0 +1,7 @@
+# Valeurs par défaut du rôle (priorité la plus faible : faciles à surcharger)
+nginx_port: 80
+nginx_root: /var/www/ansible-demo
+owner_name: "Inconnu"
+site_title: "Page déployée par Ansible"
+page_color: "#6b7280"
+server_role_label: "Serveur"

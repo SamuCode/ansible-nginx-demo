@@ -1,0 +1,12 @@
+# Deux "serveurs" jetables pour s'entraîner sans rien casser sur sa machine
+services:
+  web1:
+    build: ./docker
+    container_name: web1
+    ports:
+      - "8081:80"
+  web2:
+    build: ./docker
+    container_name: web2
+    ports:
+      - "8082:80"
